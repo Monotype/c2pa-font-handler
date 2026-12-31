@@ -1,11 +1,11 @@
 # @copyright 2024 Monotype Imaging Inc.
-#  
+#
 #  Licensed under the Apache License, Version 2.0 (the "License");
 #  you may not use this file except in compliance with the License.
 #  You may obtain a copy of the License at
-#  
+#
 #     http://www.apache.org/licenses/LICENSE-2.0
-#  
+#
 #  Unless required by applicable law or agreed to in writing, software
 #  distributed under the License is distributed on an "AS IS" BASIS,
 #  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -16,7 +16,7 @@
 #
 # @brief GitHub Actions workflow for Pull Requests
 #
-on: 
+on:
   pull_request:
     branches:
       - "dev"
@@ -37,7 +37,7 @@ jobs:
   # any other jobs; as they will be run again with the new copyright commit.
   copyright-update:
     uses: ./.github/workflows/.copyright-update.yml
-    secrets: 
+    secrets:
       GITHUB_USER_NAME: ${{ secrets.PITEST_USER }}
       GITHUB_USER_EMAIL: ${{ secrets.PITEST_EMAIL }}
       GITHUB_USER_TOKEN: ${{ secrets.PITEST_TOKEN }}
@@ -76,8 +76,8 @@ jobs:
     if: needs.copyright-update.outputs.copyright_commit_added == 'false'
     uses: ./.github/workflows/.tests.yml
     with:
-      rust_version: stable 
-      os: ubuntu-latest 
+      rust_version: stable
+      os: ubuntu-latest
       report_coverage: true
 
   docs:
@@ -97,8 +97,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
+      # Note: cspell-action v9.0.0 bundles CSpell 10.0.x, matching the CSpell
+      #       10.0.0 version developers install locally (see CONTRIBUTING.md).
       - name: Install Cspell
-        uses: streetsidesoftware/cspell-action@v5
+        uses: streetsidesoftware/cspell-action@v9.0.0
         with:
           files: '**/*.{md,rs,ps1,yml}'
           incremental_files_only: true
@@ -116,4 +118,4 @@ jobs:
     with:
       rust_version: nightly
       os: ubuntu-latest
-      report_coverage: false 
+      report_coverage: false

@@ -180,7 +180,7 @@ When a merge to main is done, the workflow will determine the:
 The next version is determined by reviewing all of the commits since the last release tag looking for the following patterns:
 
 - `(MAJOR)` to indicate the major number should be updated. For example:
-  
+
   ```text
   (MAJOR) Major re-architecture of client operations
   ```
@@ -188,7 +188,7 @@ The next version is determined by reviewing all of the commits since the last re
 - `(MINOR)` to indicate the minor number should be updated
 
   ```text
-  (MINOR) Added extra domain error levels 
+  (MINOR) Added extra domain error levels
   ```
 
 If neither one of these are encountered, the patch number will be incremented. Two new Pull Requests will automatically be generated for updating the version with this determined version; one targeting `main` and the other targeting `dev`.
@@ -204,3 +204,11 @@ To setup the hooks run:
 cargo install rusty-hook
 rusty-hook init
 ```
+
+The pre-push hook runs [CSpell](https://cspell.org/), and CSpell 10.0.0 is required. Install it with:
+
+```shell
+npm install -g cspell@10.0.0
+```
+
+The pull request workflow pins `streetsidesoftware/cspell-action@v9.0.0`, which bundles CSpell 10.0.x to match.
