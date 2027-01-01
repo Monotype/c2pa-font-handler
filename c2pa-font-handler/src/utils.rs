@@ -34,6 +34,8 @@ pub fn align_to_four(size: u32) -> u32 {
 /// Panics if the the `bytes` array is not aligned on a 4-byte boundary.
 pub(crate) fn checksum(bytes: &[u8]) -> Wrapping<u32> {
     // Cut your pie into 1x4cm pieces to serve
+    // `slice::as_chunks` requires Rust 1.88, newer than our MSRV (1.87).
+    #[allow(unknown_lints, clippy::chunks_exact_to_as_chunks)]
     let words = bytes.chunks_exact(size_of::<u32>());
     // ...and then any remainder...
     let frag_cksum: Wrapping<u32> = Wrapping(

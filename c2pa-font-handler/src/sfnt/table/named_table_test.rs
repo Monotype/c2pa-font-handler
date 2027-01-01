@@ -160,7 +160,7 @@ fn test_named_table_head_read_exact() {
     ]);
     let result =
         NamedTable::from_reader_exact(&FontTag::HEAD, &mut reader, 0, 54);
-    println!("{:?}", &result.as_ref().err());
+    println!("{:?}", result.as_ref().err());
     assert!(result.is_ok());
     let head = result.unwrap();
     assert!(matches!(head, NamedTable::Head(_)));
