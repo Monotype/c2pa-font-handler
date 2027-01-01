@@ -23,10 +23,12 @@ fn test_named_table_c2pa_read_exact() {
     let mut data = vec![];
     data.extend_from_slice(&[0x00, 0x01]); // major_version
     data.extend_from_slice(&[0x00, 0x04]); // minor_version
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x00]); // active manifest uri length
     data.extend_from_slice(&[0x00, 0x00]); // reserved
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
     let mut reader = Cursor::new(data);
     let result =

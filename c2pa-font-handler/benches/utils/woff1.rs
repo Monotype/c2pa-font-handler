@@ -84,7 +84,8 @@ pub fn get_woff1_directory() -> &'static Woff1Directory {
 
 /// Parses the data in the font stream as a [`Woff1Font`] and executes the
 /// provided function with the parsed font data object.
-#[allow(dead_code)] // Remove this when C2PAUpdate has been implemented for Woff1Font
+#[allow(dead_code)] // Remove this when C2PAUpdate has been implemented for
+                    // Woff1Font
 pub fn parse_font_and_execute<F, S>(font_stream: &mut S, execute: F)
 where
     S: Read + Seek + ?Sized,
@@ -98,7 +99,8 @@ where
 /// Parses the data in the font stream as a [`Woff1Font`] and executes the
 /// provided function with the parsed font data object, then writes the modified
 /// font data to the destination stream if provided.
-#[allow(dead_code)] // Remove this when C2PAUpdate has been implemented for Woff1Font
+#[allow(dead_code)] // Remove this when C2PAUpdate has been implemented for
+                    // Woff1Font
 pub fn parse_font_and_execute_write<F, S, W>(
     font_stream: &mut S,
     dest: Option<&mut W>,

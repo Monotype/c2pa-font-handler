@@ -163,7 +163,8 @@ pub trait FontDirectoryEntry:
 }
 
 /// A table in a font.
-#[allow(clippy::len_without_is_empty)] // Doesn't make sense for this trait to have is_empty.
+#[allow(clippy::len_without_is_empty)] // Doesn't make sense for this trait to
+                                       // have is_empty.
 pub trait FontTable: FontDataChecksum + FontDataWrite {
     /// Returns the length of the table.
     fn len(&self) -> u32;
