@@ -1,4 +1,4 @@
-// Copyright 2025 Monotype Imaging Inc.
+// Copyright 2025, 2027 Monotype Imaging Inc.
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -97,7 +97,8 @@ fn round_trip_compress_decompress_portion_of_stream() {
     let header = b"Header";
     // First put a pretend header
     let _ = compressed_data.write(header).unwrap(); // Simulate a header
-                                                    // Then compress our control data
+                                                    // Then compress our control
+                                                    // data
     {
         let mut compressor =
             CompressingWriter::builder(&mut compressed_data).build();

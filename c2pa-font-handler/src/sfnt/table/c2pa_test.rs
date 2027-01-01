@@ -1,4 +1,4 @@
-// Copyright 2025 Monotype Imaging Inc.
+// Copyright 2025, 2027 Monotype Imaging Inc.
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -25,13 +25,17 @@ fn test_from_reader_table_c2pa_raw() {
     let mut data = vec![];
     data.extend_from_slice(&[0x00, 0x01]); // major_version
     data.extend_from_slice(&[0x00, 0x04]); // minor_version
-    data.extend_from_slice(&[0x00, 0x00, 0x01, 0x90]); // active manifest uri offset
+    data.extend_from_slice(&[0x00, 0x00, 0x01, 0x90]); // active manifest uri
+                                                       // offset
     data.extend_from_slice(&[0x01, 0x2c]); // active manifest uri length
     data.extend_from_slice(&[0x00, 0x00]); // reserved
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x14]); // content_credential offset
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x04]); // content_credential length
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x14]); // content_credential
+                                                       // offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x04]); // content_credential
+                                                       // length
     data.extend_from_slice(&[0x01, 0x02, 0x03, 0x04]); // content_credential
-                                                       // create a cursor/reader around the data
+                                                       // create a cursor/reader
+                                                       // around the data
     let mut reader = Cursor::new(data);
     let result = TableC2PARaw::from_reader(&mut reader);
     assert!(result.is_ok());
@@ -134,11 +138,14 @@ fn test_table_c2pa_from_reader() {
     let mut data = vec![];
     data.extend_from_slice(&[0x00, 0x01]); // major_version
     data.extend_from_slice(&[0x00, 0x04]); // minor_version
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x18]); // active manifest uri offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x18]); // active manifest uri
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x04]); // active manifest uri length
     data.extend_from_slice(&[0x00, 0x00]); // reserved
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x14]); // content_credential offset
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x04]); // content_credential length
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x14]); // content_credential
+                                                       // offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x04]); // content_credential
+                                                       // length
     data.extend_from_slice(&[0x01, 0x02, 0x03, 0x04]); // content_credential
     data.extend_from_slice(b"test"); // active content uri
                                      // create a cursor/reader around the data
@@ -162,11 +169,14 @@ fn test_table_c2pa_from_reader_invalid_active_uri_offset() {
     let mut data = vec![];
     data.extend_from_slice(&[0x00, 0x01]); // major_version
     data.extend_from_slice(&[0x00, 0x04]); // minor_version
-    data.extend_from_slice(&[0x00, 0x00, 0x10, 0x18]); // active manifest uri offset
+    data.extend_from_slice(&[0x00, 0x00, 0x10, 0x18]); // active manifest uri
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x04]); // active manifest uri length
     data.extend_from_slice(&[0x00, 0x00]); // reserved
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x14]); // content_credential offset
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x04]); // content_credential length
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x14]); // content_credential
+                                                       // offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x04]); // content_credential
+                                                       // length
     data.extend_from_slice(&[0x01, 0x02, 0x03, 0x04]); // content_credential
     data.extend_from_slice(b"test"); // active content uri
                                      // create a cursor/reader around the data
@@ -186,11 +196,14 @@ fn test_table_c2pa_from_reader_invalid_manifest_offset() {
     let mut data = vec![];
     data.extend_from_slice(&[0x00, 0x01]); // major_version
     data.extend_from_slice(&[0x00, 0x04]); // minor_version
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x00]); // active manifest uri length
     data.extend_from_slice(&[0x00, 0x00]); // reserved
-    data.extend_from_slice(&[0x00, 0x00, 0x10, 0x14]); // content_credential offset
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x04]); // content_credential length
+    data.extend_from_slice(&[0x00, 0x00, 0x10, 0x14]); // content_credential
+                                                       // offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x04]); // content_credential
+                                                       // length
     let len = data.len();
     // create a cursor/reader around the data
     let mut reader = Cursor::new(data);
@@ -209,11 +222,14 @@ fn test_table_c2pa_from_reader_with_no_data() {
     let mut data = vec![];
     data.extend_from_slice(&[0x00, 0x01]); // major_version
     data.extend_from_slice(&[0x00, 0x04]); // minor_version
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x00]); // active manifest uri length
     data.extend_from_slice(&[0x00, 0x00]); // reserved
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential offset
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential length
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
+                                                       // offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
+                                                       // length
     let len = data.len();
     // create a cursor/reader around the data
     let mut reader = Cursor::new(data);
@@ -518,11 +534,14 @@ fn test_table_c2pa_read_exact_less_than_minimum() {
     let mut data = vec![];
     data.extend_from_slice(&[0x00, 0x01]); // major_version
     data.extend_from_slice(&[0x00, 0x04]); // minor_version
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x00]); // active manifest uri length
     data.extend_from_slice(&[0x00, 0x00]); // reserved
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential offset
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential length
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
+                                                       // offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
+                                                       // length
     let mut reader = Cursor::new(data);
     // But when calling the method we don't tell it to read enough data to
     // capture the table
@@ -541,11 +560,13 @@ fn test_table_c2pa_read_exact_fails_to_read_raw() {
     let mut data = vec![];
     data.extend_from_slice(&[0x00, 0x01]); // major_version
     data.extend_from_slice(&[0x00, 0x04]); // minor_version
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x00]); // active manifest uri length
     data.extend_from_slice(&[0x00, 0x00]); // reserved
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential offset
-                                                       //data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
+                                                       // offset
+                                                       // data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
                                                        // length
     let mut reader = Cursor::new(data);
     // But when calling the method we don't tell it to read enough data to
@@ -569,10 +590,12 @@ fn test_table_c2pa_read_exact_with_invalid_manifest_store() {
     let mut data = vec![];
     data.extend_from_slice(&[0x00, 0x01]); // major_version
     data.extend_from_slice(&[0x00, 0x04]); // minor_version
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x00]); // active manifest uri length
     data.extend_from_slice(&[0x00, 0x00]); // reserved
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x14]); // content_credential offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x14]); // content_credential
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x00, 0x00, 0x04]); // content_credential
     data.extend_from_slice(b"ng"); // Incomplete content credential
                                    // length
@@ -594,12 +617,15 @@ fn test_table_c2pa_read_exact_with_invalid_uri_bytes() {
     let mut data = vec![];
     data.extend_from_slice(&[0x00, 0x01]); // major_version
     data.extend_from_slice(&[0x00, 0x04]); // minor_version
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x14]); // active manifest uri offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x14]); // active manifest uri
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x04]); // active manifest uri length
     data.extend_from_slice(&[0x00, 0x00]); // reserved
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential offset
     data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
-                                                       // Then write 4 non-UTF-8 bytes
+                                                       // offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
+                                                       // Then write 4 non-UTF-8
+                                                       // bytes
     data.extend_from_slice(&[0xff, 0xff, 0xff, 0xff]);
     // length
     let mut reader = Cursor::new(data);

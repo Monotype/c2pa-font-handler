@@ -1,4 +1,4 @@
-// Copyright 2024-2025 Monotype Imaging Inc.
+// Copyright 2024-2025, 2027 Monotype Imaging Inc.
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -23,10 +23,12 @@ fn test_named_table_c2pa_read_exact() {
     let mut data = vec![];
     data.extend_from_slice(&[0x00, 0x01]); // major_version
     data.extend_from_slice(&[0x00, 0x04]); // minor_version
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // active manifest uri
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x00]); // active manifest uri length
     data.extend_from_slice(&[0x00, 0x00]); // reserved
-    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential offset
+    data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
+                                                       // offset
     data.extend_from_slice(&[0x00, 0x00, 0x00, 0x00]); // content_credential
     let mut reader = Cursor::new(data);
     let result =
@@ -160,7 +162,7 @@ fn test_named_table_head_read_exact() {
     ]);
     let result =
         NamedTable::from_reader_exact(&FontTag::HEAD, &mut reader, 0, 54);
-    println!("{:?}", &result.as_ref().err());
+    println!("{:?}", result.as_ref().err());
     assert!(result.is_ok());
     let head = result.unwrap();
     assert!(matches!(head, NamedTable::Head(_)));

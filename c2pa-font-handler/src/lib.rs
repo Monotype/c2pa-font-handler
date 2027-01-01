@@ -1,4 +1,4 @@
-// Copyright 2024-2025 Monotype Imaging Inc.
+// Copyright 2024-2025, 2027 Monotype Imaging Inc.
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -163,7 +163,8 @@ pub trait FontDirectoryEntry:
 }
 
 /// A table in a font.
-#[allow(clippy::len_without_is_empty)] // Doesn't make sense for this trait to have is_empty.
+#[allow(clippy::len_without_is_empty)] // Doesn't make sense for this trait to
+                                       // have is_empty.
 pub trait FontTable: FontDataChecksum + FontDataWrite {
     /// Returns the length of the table.
     fn len(&self) -> u32;

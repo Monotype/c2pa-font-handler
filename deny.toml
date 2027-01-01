@@ -1,4 +1,4 @@
-# @copyright 2024-2025 Monotype Imaging Inc.
+# @copyright 2024-2025, 2027 Monotype Imaging Inc.
 #
 # @file deny.toml
 #
@@ -19,7 +19,11 @@ targets = [
 [advisories]
 yanked = "deny"
 version = 2
-ignore = []
+ignore = [
+  "RUSTSEC-2026-0192", # ttf-parser unmaintained, resvg/usvg have not updated yet
+  "RUSTSEC-2026-0206", # rustybuzz unmaintained, cosmic-text/usvg have not
+                       # updated yet
+]
 
 # Deny multiple versions unless explicitly skipped.
 [bans]
